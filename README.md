@@ -1,38 +1,42 @@
-# Quantitative Portfolio Optimization
+# Quantitative Portfolio Optimizer
 
-Mean-variance optimization, out-of-sample backtest and Monte Carlo simulation on a multi-asset portfolio.
+Mean-variance optimization (SLSQP), downside risk modeling (VaR & CVaR), and benchmark evaluation across a 30-asset global multi-asset universe.
 
 ## Assets
-The model uses **12 assets** across 4 classes (2016–2026, daily data via `yfinance`):
+
+The model uses **30 global assets** across 4 asset classes (2016–2026, 2,513 trading days via `yfinance`):
 
 | Class | Tickers |
-|---|---|
-| US Equities | MSFT, JPM, PG, XOM |
-| International Equities | ASML, TSM |
-| Fixed Income | TLT, LQD, TIP, EMB |
-| Commodities | GLD, DBA |
+| :--- | :--- |
+| **US Equities (10)** | `MSFT`, `NVDA`, `LLY`, `JPM`, `AMZN`, `PG`, `XOM`, `CAT`, `NEE`, `AMT` |
+| **International Equities (10)** | `ASML`, `NSRGY`, `SAP`, `TM`, `SONY`, `TSM`, `BABA`, `HDB`, `VALE`, `RY` |
+| **Fixed Income (6)** | `TLT`, `IEF`, `TIP`, `LQD`, `BNDX`, `EMB` |
+| **Commodities (4)** | `GLD`, `SLV`, `USO`, `DBA` |
 
-Benchmark: S&P 500 (`^GSPC`).
+**Benchmark:** S&P 500 (`^GSPC`) & Equal-Weight Portfolio (`1/N`).
 
 ## Methodology
-* **Asset statistics**: annualized return, volatility, Sharpe ratio and correlation matrix.
-* **Optimization** (`scipy`, SLSQP): Max Sharpe and Min Volatility portfolios, long-only, fully invested, 25% cap per asset, compared with an Equal Weight portfolio.
-* **Monte Carlo A**: 10,000 random portfolios to draw the efficient frontier.
-* **Out-of-sample backtest**: weights optimized on 2016–2022 and evaluated on 2023–2025 against the S&P 500 (CAGR, volatility, Sharpe, VaR, CVaR).
-* **Monte Carlo B**: 1,000 one-year simulations (252 days) of the Max Sharpe portfolio from a multivariate normal distribution, giving a distribution of final wealth, probability of loss, VaR and CVaR.
 
-$$\text{Sharpe} = \frac{\mu_p - r_f}{\sigma_p} \qquad \sigma_p = \sqrt{w^\top \Sigma\, w} \qquad \text{VaR}_{95\%} = Q_{5\%}(r)$$
+* **Asset Risk & Correlation Metrics:** Annualized return, annualized volatility, Sharpe ratio ($r_f = 4.5\%$), and cross-asset correlation heatmap.
+* **Mean-Variance Optimization (`scipy.optimize`, SLSQP):** Construction of the **Maximum Sharpe Ratio** and **Minimum Volatility** portfolios under long-only ($w_i \ge 0$) and full-investment ($\sum w_i = 1$) constraints.
+* **Downside Risk Modeling:** Historical Value-at-Risk (VaR) and Conditional Value-at-Risk (CVaR) evaluated at **95\%** and **99\%** confidence levels on a €1,000,000 portfolio.
+* **Performance Evaluation:** Cumulative return growth (€1 invested) and risk-adjusted metrics compared against an Equal-Weight portfolio and the S&P 500.
+
+$$\text{Sharpe} = \frac{\mu_p - r_f}{\sigma_p} \qquad \sigma_p = \sqrt{w^\top \Sigma w} \qquad \text{VaR}_{95\%} = Q_{5\%}(r) \qquad \text{CVaR}_{95\%} = \mathbb{E}[r \mid r \le \text{VaR}_{95\%}]$$
 
 ## Usage
+
 ```bash
-pip install numpy pandas yfinance seaborn matplotlib scipy jinja2
-jupyter notebook Portfolio_Optimizer.ipynb
+pip install -r requirements.txt
+jupyter notebook "Portfolio Optimizer.ipynb"
 ```
 
-## Limitations
-* Normality assumption may underestimate extreme tail risk (99% VaR, CVaR).
-* Historical returns and covariances are noisy estimates of future ones (estimation error); the Monte Carlo median is not a forecast.
-* No transaction costs, taxes or rebalancing.
+## Limitations & Future Improvements
+
+* **In-sample optimization (look-ahead bias):** Static weights optimized once over the full 2016–2026 window; future extension includes a walk-forward rolling backtest with periodic rebalancing.
+* **Mean-variance & normality assumptions:** Relies on historical mean returns and a sample covariance matrix; could be extended with Ledoit-Wolf shrinkage, Black-Litterman, or Hierarchical Risk Parity (HRP).
+* **No market frictions:** Excludes transaction costs, slippage, taxes, and FX hedging costs for international holdings.
 
 ## Author
-Florent Yigbe, Mathematics in Business and Economics
+
+**Florent Yigbe** — Mathematics in Business and Economics
