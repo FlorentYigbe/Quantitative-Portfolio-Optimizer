@@ -21,8 +21,6 @@ Benchmark: S&P 500 (`^GSPC`).
 * **Out-of-sample backtest**: weights optimized on 2016–2022 and evaluated on 2023–2025 against the S&P 500 (CAGR, volatility, Sharpe, VaR, CVaR).
 * **Monte Carlo B**: 1,000 one-year simulations (252 days) of the Max Sharpe portfolio from a multivariate normal distribution, giving a distribution of final wealth, probability of loss, VaR and CVaR.
 
-$$\text{Sharpe} = \frac{\mu_p - r_f}{\sigma_p} \qquad \sigma_p = \sqrt{w^\top \Sigma\, w} \qquad \text{VaR}_{95\%} = Q_{5\%}(r)$$
-
 ## Usage
 ```bash
 pip install numpy pandas yfinance seaborn matplotlib scipy jinja2
