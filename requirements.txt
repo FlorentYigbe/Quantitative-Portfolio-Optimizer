@@ -1,5 +1,7 @@
 numpy
 pandas
+yfinance
+scipy
 matplotlib
 seaborn
-yfinance
+jupyter
