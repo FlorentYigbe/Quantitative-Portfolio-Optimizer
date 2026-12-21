@@ -1,6 +1,7 @@
 # Quantitative Portfolio Optimizer
 
-**Author:** Florent Yigbe | **Program:** BSc, Mathematics in Business and Economics
+**Author:** Florent Yigbe   
+**Program:** BSc, Mathematics in Business and Economics  
 
 A quantitative portfolio optimization, risk analysis, and out-of-sample backtesting framework built in Python. This project implements Modern Portfolio Theory (Markowitz mean-variance optimization) alongside two distinct Monte Carlo simulations across a diversified 10-asset multi-class universe.
 
@@ -25,13 +26,13 @@ The notebook evaluates how static portfolios optimized on historical data perfor
    * **Minimum Volatility Portfolio:** $\min_w \sqrt{w^\top \Sigma w}$
    * **Equal Weight Benchmark ($1/N$):** $w_i = 10\%$ per asset.
 
-4. **Monte Carlo A — Efficient Frontier:**
+4. **Monte Carlo: Efficient Frontier:**
    * Simulates **10,000 random portfolios** via Dirichlet sampling under the 25% weight cap and plots the exact Efficient Frontier curve.
 
 5. **Out-of-Sample Backtest & Risk Metrics (`2025`):**
    * Evaluates fixed weights from 2024 on unseen 2025 data using **CAGR**, **Annualized Volatility**, **Sharpe Ratio**, **Daily VaR (95%)**, **Daily CVaR / Expected Shortfall (95%)**, and **Maximum Drawdown (Max DD)**.
 
-6. **Monte Carlo B — 1-Year Forward Wealth Simulation:**
+6. **Monte Carlo 1-Year Forward Wealth Simulation:**
    * Simulates **1,000 correlated return paths** over 252 trading days ($r_t \sim \mathcal{N}(\mu_d, \Sigma_d)$) on a **$1,000,000** initial portfolio to estimate terminal wealth distribution, loss probability, and 1-Year VaR/CVaR (95%).
 
 ---
