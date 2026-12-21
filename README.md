@@ -14,8 +14,8 @@ The notebook evaluates how static portfolios optimized on historical data perfor
 1. **Data Collection & Strict Train/Test Split (`2021–2025`):**
    * **Universe (10 Assets):** US & European Equities (`NVDA`, `JPM`, `ASML`, `SAP`, `BNP.F`, `MOH.F`), Fixed Income (`TLT`, `LQD`), and Commodities (`GLD`, `DBA`).
    * **Benchmark:** S&P 500 ETF (`SPY`).
-   * **In-Sample (Train):** `2021-01-01` to `2024-12-31` (992 trading days) — parameter estimation & optimization.
-   * **Out-of-Sample (Test):** `2025-01-01` to `2025-12-31` (244 trading days) — unseen performance & risk evaluation.
+   * **In-Sample (Train):** `2021-01-01` to `2024-12-31` (992 trading days), parameter estimation & optimization.
+   * **Out-of-Sample (Test):** `2025-01-01` to `2025-12-31` (244 trading days), unseen performance & risk evaluation.
    * **Constraints:** Long-only ($w_i \ge 0$), fully invested ($\sum w_i = 1$), max allocation cap ($w_i \le 25\%$), and constant risk-free rate ($r_f = 4.5\%$).
 
 2. **In-Sample Statistical Analysis:**
